@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block title %}Liste des Cotisations{% endblock %}
+
+{% block header_actions %}
+    <a href="{% url 'gestion:ajouter_cotisation' %}" class="btn btn-success">
+        💰 Ajouter une cotisation
+    </a>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="margin-bottom: 1.5rem; color: var(--primary-color);">💰 Liste des Cotisations</h2>
+    
+    <!-- Filtres -->
+    <div class="filters" style="margin-bottom: 2rem; padding: 1rem; background: var(--light-bg); border-radius: var(--border-radius);">
+        <form method="get" style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+            <label>Filtrer par statut :</label>
+            <select name="statut" onchange="this.form.submit()" style="padding: 0.5rem; border-radius: var(--border-radius); border: 1px solid #ddd;">
+                <option value="">Tous</option>
+                <option value="paye" {% if statut_filter == 'paye' %}selected{% endif %}>Payé</option>
+                <option value="en_attente" {% if statut_filter == 'en_attente' %}selected{% endif %}>En attente</option>
+                <option value="impaye" {% if statut_filter == 'impaye' %}selected{% endif %}>Impayé</option>
+            </select>
+        </form>
+    </div>
+    
+    {% if cotisations %}
+        <div class="cotisations-table">
+            {% for cotisation in cotisations %}
+            <div class="cotisation-row">
+                <div class="cotisation-main">
+                    <a href="{% url 'gestion:detail_cotisation' pk=cotisation.pk %}" class="adherent-link">
+                        👤 {{ cotisation.adherent.prenom }} {{ cotisation.adherent.nom }}
+                    </a>
+                    <span class="montant">{{ cotisation.montant }}€</span>
+                </div>
+                <div class="cotisation-details">
+                    <span class="type">{{ cotisation.type_cotisation.nom }}</span>
+                    <span class="date">Versement: {{ cotisation.date_versement|date:"d/m/Y" }}</span>
+                    <span class="date">Échéance: {{ cotisation.date_echeance|date:"d/m/Y" }}</span>
+                    <span class="statut statut-{{ cotisation.statut }}">
+                        {{ cotisation.get_statut_display }}
+                    </span>
+                </div>
+                <div class="cotisation-actions">
+                    <a href="{% url 'gestion:modifier_cotisation' pk=cotisation.pk %}" class="btn btn-primary btn-sm">
+                        ✏️
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 2rem; color: #666;">
+            <p style="font-size: 1.2rem; margin-bottom: 1rem;">📭 Aucune cotisation trouvée</p>
+            <a href="{% url 'gestion:ajouter_cotisation' %}" class="btn btn-success">
+                💰 Ajouter la première cotisation
+            </a>
+        </div>
+    {% endif %}
+</div>
+
+<style>
+.cotisations-table {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.cotisation-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border-left: 4px solid var(--secondary-color);
+    transition: all 0.3s ease;
+}
+
+.cotisation-row:hover {
+    transform: translateX(5px);
+    border-left-color: var(--accent-color);
+}
+
+.cotisation-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
+}
+
+.cotisation-details {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+    flex: 2;
+}
+
+.cotisation-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+}
+
+.type {
+    background: #e9ecef;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+    .cotisation-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .cotisation-details {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}
+</style>
+{% endblock %}

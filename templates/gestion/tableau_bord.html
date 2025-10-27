@@ -1,0 +1,217 @@
+{% extends 'base.html' %}
+
+{% block title %}Tableau de Bord{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <!-- Cartes de statistiques -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+                <h3>{{ total_adherents }}</h3>
+                <p>Adhérents</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-info">
+                <h3>{{ total_cotisations }}</h3>
+                <p>Cotisations</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-info">
+                <h3>{{ cotisations_payees }}</h3>
+                <p>Cotisations payées</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">💵</div>
+            <div class="stat-info">
+                <h3>{{ montant_total }}€</h3>
+                <p>Montant total</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Actions rapides -->
+    <div class="quick-actions">
+        <h2>Actions rapides</h2>
+        <div class="action-buttons">
+            <a href="{% url 'gestion:adherent_create' %}" class="btn btn-success">
+                ➕ Ajouter un adhérent
+            </a>
+            <a href="{% url 'gestion:ajouter_cotisation' %}" class="btn btn-primary">
+                💰 Ajouter une cotisation
+            </a>
+            <a href="{% url 'gestion:adherent_list' %}" class="btn btn-secondary">
+                👥 Voir tous les adhérents
+            </a>
+            <a href="{% url 'gestion:liste_cotisations' %}" class="btn btn-secondary">
+                📊 Voir toutes les cotisations
+            </a>
+        </div>
+    </div>
+
+    <!-- Dernières cotisations -->
+    <div class="recent-cotisations">
+        <h2>Dernières cotisations</h2>
+        {% if dernieres_cotisations %}
+            <div class="cotisation-list">
+                {% for cotisation in dernieres_cotisations %}
+                <div class="cotisation-item">
+                    <div class="cotisation-info">
+                        <strong>{{ cotisation.adherent.prenom }} {{ cotisation.adherent.nom }}</strong>
+                        <span class="montant">{{ cotisation.montant }}€</span>
+                    </div>
+                    <div class="cotisation-details">
+                        <span class="date">{{ cotisation.date_versement|date:"d/m/Y" }}</span>
+                        <span class="statut statut-{{ cotisation.statut }}">
+                            {{ cotisation.get_statut_display }}
+                        </span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>Aucune cotisation enregistrée.</p>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    font-size: 2rem;
+}
+
+.stat-info h3 {
+    font-size: 1.5rem;
+    margin: 0;
+    color: var(--primary-color);
+}
+
+.stat-info p {
+    margin: 0;
+    color: #666;
+}
+
+.quick-actions {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.recent-cotisations {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+}
+
+.cotisation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.cotisation-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: var(--light-bg);
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--secondary-color);
+}
+
+.cotisation-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.montant {
+    font-weight: bold;
+    color: var(--success-color);
+}
+
+.cotisation-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+}
+
+.date {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.statut {
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.statut-paye { background: #d4edda; color: #155724; }
+.statut-en_attente { background: #fff3cd; color: #856404; }
+.statut-impaye { background: #f8d7da; color: #721c24; }
+
+@media (max-width: 768px) {
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .cotisation-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .cotisation-details {
+        align-items: flex-start;
+    }
+}
+</style>
+{% endblock %}

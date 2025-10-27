@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if form.instance.pk %}Modifier{% else %}Ajouter{% endif %} un Adhérent{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="margin-bottom: 1.5rem; color: var(--primary-color);">
+        {% if form.instance.pk %}✏️ Modifier l'adhérent{% else %}👤 Ajouter un nouvel adhérent{% endif %}
+    </h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label class="form-label" for="{{ form.nom.id_for_label }}">Nom</label>
+            {{ form.nom }}
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label" for="{{ form.prenom.id_for_label }}">Prénom</label>
+            {{ form.prenom }}
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label" for="{{ form.date_naissance.id_for_label }}">Date de naissance</label>
+            {{ form.date_naissance }}
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label" for="{{ form.numero_securite_sociale.id_for_label }}">Numéro de sécurité sociale</label>
+            {{ form.numero_securite_sociale }}
+        </div>
+        
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary">
+                💾 {% if form.instance.pk %}Modifier{% else %}Enregistrer{% endif %}
+            </button>
+            <a href="{% url 'gestion:adherent_list' %}" class="btn" style="background: #6c757d; color: white;">
+                ↩️ Annuler
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

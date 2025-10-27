@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Liste des Adhérents{% endblock %}
+
+{% block header_actions %}
+    <a href="{% url 'gestion:adherent_create' %}" class="btn btn-success">
+        ➕ Ajouter un adhérent
+    </a>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="margin-bottom: 1.5rem; color: var(--primary-color);">📋 Liste des Adhérents</h2>
+    
+    {% if adherents %}
+        <ul class="adherent-list">
+            {% for adherent in adherents %}
+            <li class="adherent-item">
+                <a href="{% url 'gestion:adherent_detail' pk=adherent.pk %}" class="adherent-link">
+                    👤 {{ adherent.prenom }} {{ adherent.nom }}
+                    <small style="color: #666; display: block; margin-top: 0.25rem;">
+                        📅 Adhésion : {{ adherent.date_adhesion|date:"d/m/Y" }}
+                    </small>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div style="text-align: center; padding: 2rem; color: #666;">
+            <p style="font-size: 1.2rem; margin-bottom: 1rem;">📭 Aucun adhérent trouvé</p>
+            <p>Commencez par ajouter votre premier adhérent !</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if form.instance.pk %}Modifier{% else %}Ajouter{% endif %} une Cotisation{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="margin-bottom: 1.5rem; color: var(--primary-color);">
+        {% if form.instance.pk %}✏️ Modifier la cotisation{% else %}💰 Ajouter une nouvelle cotisation{% endif %}
+    </h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label class="form-label" for="{{ form.adherent.id_for_label }}">Adhérent *</label>
+            {{ form.adherent }}
+            {% if form.adherent.errors %}
+                <div class="error-message" style="color: var(--accent-color); font-size: 0.9rem; margin-top: 0.25rem;">
+                    {{ form.adherent.errors }}
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label" for="{{ form.type_cotisation.id_for_label }}">Type de cotisation *</label>
+            {{ form.type_cotisation }}
+            {% if form.type_cotisation.errors %}
+                <div class="error-message" style="color: var(--accent-color); font-size: 0.9rem; margin-top: 0.25rem;">
+                    {{ form.type_cotisation.errors }}
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label" for="{{ form.montant.id_for_label }}">Montant (€) *</label>
+            {{ form.montant }}
+            {% if form.montant.errors %}
+                <div class="error-message" style="color: var(--accent-color); font-size: 0.9rem; margin-top: 0.25rem;">
+                    {{ form.montant.errors }}
+                </div>
+            {% endif %}
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+                <label class="form-label" for="{{ form.date_versement.id_for_label }}">Date de versement *</label>
+                {{ form.date_versement }}
+                {% if form.date_versement.errors %}
+                    <div class="error-message" style="color: var(--accent-color); font-size: 0.9rem; margin-top: 0.25rem;">
+                        {{ form.date_versement.errors }}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="{{ form.date_echeance.id_for_label }}">Date d'échéance *</label>
+                {{ form.date_echeance }}
+                {% if form.date_echeance.errors %}
+                    <div class="error-message" style="color: var(--accent-color); font-size: 0.9rem; margin-top: 0.25rem;">
+                        {{ form.date_echeance.errors }}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label" for="{{ form.statut.id_for_label }}">Statut *</label>
+            {{ form.statut }}
+            {% if form.statut.errors %}
+                <div class="error-message" style="color: var(--accent-color); font-size: 0.9rem; margin-top: 0.25rem;">
+                    {{ form.statut.errors }}
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label" for="{{ form.notes.id_for_label }}">Notes</label>
+            {{ form.notes }}
+            {% if form.notes.errors %}
+                <div class="error-message" style="color: var(--accent-color); font-size: 0.9rem; margin-top: 0.25rem;">
+                    {{ form.notes.errors }}
+                </div>
+            {% endif %}
+        </div>
+        
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary">
+                💾 {% if form.instance.pk %}Modifier{% else %}Enregistrer{% endif %}
+            </button>
+            <a href="{% url 'gestion:liste_cotisations' %}" class="btn" style="background: #6c757d; color: white;">
+                ↩️ Annuler
+            </a>
+        </div>
+    </form>
+</div>
+
+<style>
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--primary-color);
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #e9ecef;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.error-message {
+    color: var(--accent-color);
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+}
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}

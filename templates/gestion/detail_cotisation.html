@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Détail de la Cotisation{% endblock %}
+
+{% block header_actions %}
+    <a href="{% url 'gestion:modifier_cotisation' pk=cotisation.pk %}" class="btn btn-primary">
+        ✏️ Modifier
+    </a>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="margin-bottom: 1.5rem; color: var(--primary-color);">
+        💰 Cotisation de {{ cotisation.adherent.prenom }} {{ cotisation.adherent.nom }}
+    </h2>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+        <div class="info-card">
+            <h3 style="color: var(--secondary-color); margin-bottom: 0.5rem;">👤 Adhérent</h3>
+            <p>
+                <a href="{% url 'gestion:adherent_detail' pk=cotisation.adherent.pk %}" style="text-decoration: none; color: var(--primary-color);">
+                    {{ cotisation.adherent.prenom }} {{ cotisation.adherent.nom }}
+                </a>
+            </p>
+        </div>
+        
+        <div class="info-card">
+            <h3 style="color: var(--secondary-color); margin-bottom: 0.5rem;">📊 Type de cotisation</h3>
+            <p>{{ cotisation.type_cotisation.nom }}</p>
+        </div>
+        
+        <div class="info-card">
+            <h3 style="color: var(--secondary-color); margin-bottom: 0.5rem;">💵 Montant</h3>
+            <p style="font-size: 1.2rem; font-weight: bold; color: var(--success-color);">
+                {{ cotisation.montant }} €
+            </p>
+        </div>
+        
+        <div class="info-card">
+            <h3 style="color: var(--secondary-color); margin-bottom: 0.5rem;">📅 Date de versement</h3>
+            <p>{{ cotisation.date_versement|date:"d/m/Y" }}</p>
+        </div>
+        
+        <div class="info-card">
+            <h3 style="color: var(--secondary-color); margin-bottom: 0.5rem;">⏰ Date d'échéance</h3>
+            <p>{{ cotisation.date_echeance|date:"d/m/Y" }}</p>
+        </div>
+        
+        <div class="info-card">
+            <h3 style="color: var(--secondary-color); margin-bottom: 0.5rem;">🎯 Statut</h3>
+            <span class="statut statut-{{ cotisation.statut }}" style="padding: 0.5rem 1rem;">
+                {{ cotisation.get_statut_display }}
+            </span>
+        </div>
+    </div>
+    
+    {% if cotisation.notes %}
+    <div class="notes-section" style="background: var(--light-bg); padding: 1.5rem; border-radius: var(--border-radius); margin-top: 1.5rem;">
+        <h3 style="color: var(--primary-color); margin-bottom: 1rem;">📝 Notes</h3>
+        <p style="white-space: pre-line;">{{ cotisation.notes }}</p>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+.info-card {
+    background: var(--light-bg);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--secondary-color);
+}
+
+.statut {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.statut-paye { background: #d4edda; color: #155724; }
+.statut-en_attente { background: #fff3cd; color: #856404; }
+.statut-impaye { background: #f8d7da; color: #721c24; }
+</style>
+{% endblock %}

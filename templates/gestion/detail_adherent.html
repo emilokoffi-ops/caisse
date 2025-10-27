@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Détail de l'adhérent{% endblock %}
+
+{% block header_actions %}
+    <a href="{% url 'gestion:adherent_update' pk=adherent.pk %}" class="btn btn-primary">
+        ✏️ Modifier
+    </a>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="margin-bottom: 1.5rem; color: var(--primary-color);">
+        👤 {{ adherent.prenom }} {{ adherent.nom }}
+    </h2>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+        <div class="info-card">
+            <h3 style="color: var(--secondary-color); margin-bottom: 0.5rem;">📅 Date de naissance</h3>
+            <p>{{ adherent.date_naissance|date:"d/m/Y" }}</p>
+        </div>
+        
+        <div class="info-card">
+            <h3 style="color: var(--secondary-color); margin-bottom: 0.5rem;">🔒 Numéro de sécurité sociale</h3>
+            <p>{{ adherent.numero_securite_sociale }}</p>
+        </div>
+        
+        <div class="info-card">
+            <h3 style="color: var(--secondary-color); margin-bottom: 0.5rem;">📋 Date d'adhésion</h3>
+            <p>{{ adherent.date_adhesion|date:"d/m/Y" }}</p>
+        </div>
+    </div>
+    
+    <hr style="margin: 2rem 0; border: none; border-top: 2px solid var(--light-bg);">
+    
+    <h3 style="color: var(--primary-color); margin-bottom: 1rem;">💰 Historique des cotisations</h3>
+    
+    {% if adherent.cotisations.all %}
+        <div style="background: var(--light-bg); padding: 1rem; border-radius: var(--border-radius);">
+            {% for cotisation in adherent.cotisations.all %}
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid #ddd;">
+                <span>📅 {{ cotisation.date_versement|date:"d/m/Y" }}</span>
+                <span style="font-weight: bold; color: var(--success-color);">
+                    {{ cotisation.montant }} €
+                </span>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 2rem; color: #666;">
+            <p>📭 Aucune cotisation enregistrée pour cet adhérent</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
